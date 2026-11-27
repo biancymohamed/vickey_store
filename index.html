@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vickey Store - premium quality cheese, fresh products, and delicious taste for every meal.">
+    <title>Vickey Store</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <h2 id="navStoreName">Vickey Store</h2>
+
+        <a href="#cart" aria-label="Cart" id="cartIcon">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount" hidden></span>
+        </a>
+
+       <div class="user-menu-wrap" id="userMenuWrap">
+            <button type="button" id="userBtn" class="user-btn" aria-label="حساب المستخدم" title="تسجيل الدخول">
+                <i class="fa-regular fa-user"></i>
+            </button>
+
+            <div class="user-dropdown" id="userDropdown" dir="rtl" hidden>
+                <div class="user-dropdown-header">
+                    <strong id="dropdownUserName"></strong>
+                    <span id="dropdownUserEmail"></span>
+                </div>
+                <a href="login.html" class="user-dropdown-item">
+                    <i class="fa-regular fa-id-card"></i>
+                    الصفحة الشخصية
+                </a>
+                <button type="button" id="navLogoutBtn" class="user-dropdown-item is-logout">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="ابحث عن منتج..." aria-label="Search" id="searchInput">
+            <button type="button" aria-label="Search" id="searchBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+        </div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#offers">Offers</a></li>
+            <li><a href="#about">Who We Are</a></li>
+            <li><a href="#contact">Contact us</a></li>
+        </ul>
+    </nav>
+
+    <aside id="cartSection" hidden>
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button type="button" id="closeCart">×</button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-footer">
+            <h3>
+                Total: <span id="cartTotal">0</span> EGP
+            </h3>
+
+            <div id="checkoutLoginPrompt" class="cart-login-prompt" dir="rtl" hidden>
+                <p>يرجى تسجيل الدخول أولاً لإتمام طلبك وحفظ عنوانك ومتابعة حالة الطلب.</p>
+                <a href="account.html" class="cart-login-btn">تسجيل الدخول / إنشاء حساب</a>
+            </div>
+
+            <form id="checkoutForm" class="checkout-form" dir="rtl" hidden>
+                <h4>إتمام الطلب</h4>
+                <input type="text" id="custName" placeholder="الاسم بالكامل" required>
+                <input type="tel" id="custPhone" placeholder="رقم الهاتف" required>
+                <input type="text" id="custAddress" placeholder="العنوان بالتفصيل (يُحفظ تلقائياً)" required>
+                <textarea id="custNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+                <p id="checkoutFeedback" class="checkout-feedback"></p>
+                <button type="submit" class="checkout-submit-btn">تأكيد الطلب</button>
+            </form>
+
+            <button type="button" id="continueShopping">Continue Shopping</button>
+        </div>
+    </aside>
+</header>
+
+<div class="image">
+    <img src="images/product.jpeg" alt="Our products">
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="H2">Welcome to Vickey Store</h1>
+            <p>From our collection of high-quality products</p>
+            <a href="#best" class="btn">Shopping Now</a>
+        </div>
+    </section>
+</div>
+
+<section class="products" id="products">
+    <h2>Our Products</h2>
+    <div data-search-filter="شيدر">
+        <img src="images/cheese1.jpeg" alt="Cheddar cheese" loading="lazy">
+        <p>Cheddar</p>
+    </div>
+    <div data-search-filter="بيضاء">
+        <img src="images/cheese6.jpeg" alt="White cheese" loading="lazy">
+        <p>White cheese</p>
+    </div>
+    <div data-search-filter="موتزاريلا">
+        <img src="images/cheese5.jpeg" alt="Mozzarella cheese" loading="lazy">
+        <p>Mozzarella</p>
+    </div>
+    <div data-search-filter="رومي">
+        <img src="images/cheese4.jpeg" alt="Roumy cheese" loading="lazy">
+        <p>Roumy Cheese</p>
+    </div>
+</section>
+
+<section class="Best" id="best">
+    <h2>Best Selling</h2>
+    <div id="bestSellingProducts">
+        <p style="grid-column:1/-1;text-align:center;color:#756556;">جاري تحميل المنتجات...</p>
+    </div>
+</section>
+
+<div class="promo-bar" dir="rtl">
+    <span class="promo-icon">🔥</span>
+    <p>خصم <strong>20%</strong> على أول طلب لك من Vickey Store</p>
+    <a href="#offers" class="promo-btn">Order Now</a>
+</div>
+
+<h1 class="H1" id="offers">OUR OFFERS</h1>
+<img src="images/offs.jpeg" class="offer" alt="offers" loading="lazy">
+
+<section>
+    <div class="partner" id="offersContainer">
+        <p style="grid-column:1/-1;text-align:center;color:#756556;">جاري تحميل العروض...</p>
+    </div>
+</section>
+
+<section class="why-us" id="about">
+    <h1>Why Choose Us?</h1>
+    <div>
+        <h2>Premium Quality</h2>
+        <p>Carefully Selected Cheese</p>
+    </div>
+    <div>
+        <h2>Fresh Products</h2>
+        <p>Freshness in Every Bite</p>
+    </div>
+    <div>
+        <h2>Customer Satisfaction</h2>
+        <p>Your Satisfaction Matters</p>
+    </div>
+</section>
+
+<section class="reviews">
+    <h4>WHAT OUR CUSTOMERS SAY</h4>
+    <h1>Loved by Cheese Lovers</h1>
+    <div class="reviews-container" id="reviewsContainer">
+        <p style="grid-column:1/-1;color:#f1e4c8;">جاري تحميل تقييمات العملاء...</p>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h1>Contact Us</h1>
+    <div class="contact-container">
+        <div>
+            <h2>Send Us a Message</h2>
+            <form id="contactForm">
+                <input type="text" id="contactName" name="name" placeholder="Full Name" aria-label="Full Name" autocomplete="name" required>
+                <input type="email" id="contactEmail" name="email" placeholder="Email Address" aria-label="Email Address" autocomplete="email" required>
+                <input type="text" id="contactSubject" name="subject" placeholder="Subject / Phone" aria-label="Subject">
+                <textarea id="contactMessage" name="message" placeholder="Your Message" aria-label="Your Message" required></textarea>
+                <p id="contactFeedback" style="margin:0;text-align:center;font-weight:700;"></p>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-6 footer-box">
+                <h3>Explore Our Store</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#products">All Products</a></li>
+                    <li><a href="#best">Best Sellers</a></li>
+                    <li><a href="#offers">Special Offers</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="account.html">My Account</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-3 col-md-6 footer-box">
+                <h3>Newsletter</h3>
+                <p>Subscribe to receive our latest offers and updates.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" id="newsletterEmail" name="newsletter-email" placeholder="Your Email" aria-label="Your Email" required>
+                    <button type="submit">Join</button>
+                </form>
+                <p id="newsletterFeedback" style="margin-top:8px;font-size:.85rem;"></p>
+            </div>
+
+            <div class="col-lg-3 col-md-6 footer-box">
+                <h3>Get in Touch</h3>
+                <p><i class="fa-solid fa-phone"></i> Call Us: <span id="footerPhone">01012345678</span></p>
+                <p><i class="fa-brands fa-whatsapp"></i> WhatsApp: <span id="footerWhatsapp">201012345678</span></p>
+                <p><i class="fa-solid fa-envelope"></i> Email: <span id="footerEmail">info@vickeystore.com</span></p>
+                <p><i class="fa-solid fa-location-dot"></i> Visit Us: <span id="footerAddress">Cairo - Giza, Egypt</span></p>
+                <p><i class="fa-solid fa-clock"></i> Working Hours: <span id="footerHours">9 AM - 11 PM</span></p>
+            </div>
+
+            <div class="col-lg-3 col-md-6 footer-box">
+                <h2 id="footerStoreName">Vickey Store</h2>
+                <p id="footerDescription">
+                    Your destination for premium quality cheese,
+                    fresh products, and delicious taste for every meal.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Vickey Store. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- نافذة تسجيل الدخول وإنشاء الحساب -->
+
+
+<script src="js/site.js"></script>
+</body>
+</html>

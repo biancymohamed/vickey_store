@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/Dashboard.css">
+    <title>محادثات العملاء - Vickey Store</title>
+    <style>.nav a.active { color: #e0b84c; font-weight: bold; }</style>
+</head>
+<body>
+<div class="Dasboard">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Vickey Store</h2>
+            <p>لوحه التحكم</p>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="Dashboard.html">الرئيسية</a></li>
+                <li><a href="products.html">اداره المنتجات</a></li>
+                <li><a href="add-product.html">اضافه منتج جديد</a></li>
+                <li><a href="orders.html">الطلبات</a></li>
+                <li><a href="sales.html">المبيعات</a></li>
+                <li><a href="inventory.html">المخزون والكميات</a></li>
+                <li><a href="offers.html">العروض و الخصومات</a></li>
+                <li><a href="reviews.html">تقييمات العملاء</a></li>
+                <li><a href="chat.html" class="active">محادثات العملاء</a></li>
+                <li><a href="store.html">بيانات المتجر</a></li>
+                <li><a href="index.html">عرض المتجر ↗</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="topbar">
+            <h1>محادثات العملاء</h1>
+            <p>كل عميل يسجّل في المتجر يظهر هنا تلقائياً مع أولوية الرسائل الجديدة وغير المقروءة في الأعلى</p>
+        </div>
+
+        <section class="admin-chat-section">
+            <div class="admin-chat-layout" id="adminChatLayout">
+                <!-- قائمة العملاء والمحادثات -->
+                <div class="admin-chat-list-panel">
+                    <div class="admin-chat-panel-head">
+                        <h3>العملاء والمحادثات</h3>
+                        <span id="adminTotalUnread" class="admin-unread-pill" hidden>0</span>
+                    </div>
+
+                    <div class="admin-chat-controls">
+                        <input type="text" id="adminChatSearch" class="admin-chat-search" placeholder="ابحث باسم العميل أو البريد...">
+                        <div class="admin-chat-filters" id="adminChatFilters">
+                            <button type="button" class="admin-filter-btn active" data-filter="all">الكل</button>
+                            <button type="button" class="admin-filter-btn" data-filter="unread">
+                                غير مقروء <span id="adminFilterUnreadCount"></span>
+                            </button>
+                            <button type="button" class="admin-filter-btn" data-filter="new">عملاء جدد</button>
+                        </div>
+                    </div>
+
+                    <div id="adminChatList" class="admin-chat-list">
+                        <p class="admin-chat-empty">جاري تحميل العملاء...</p>
+                    </div>
+                </div>
+
+                <!-- نافذة المحادثة والرد -->
+                <div class="admin-chat-thread-panel">
+                    <div class="admin-chat-thread-head">
+                        <div>
+                            <h3 id="activeChatName">اختر عميلاً للبدء</h3>
+                            <span id="activeChatMeta">ستظهر رسائل العميل هنا للرد عليها فوراً</span>
+                        </div>
+                        <div class="admin-chat-head-actions">
+                            <button type="button" id="markUnreadBtn" class="admin-chat-unread-btn" hidden>تمييز كغير مقروء</button>
+                            <button type="button" id="clearChatBtn" class="admin-chat-del-btn" hidden>مسح المحادثة</button>
+                        </div>
+                    </div>
+
+                    <div id="adminChatMessages" class="admin-chat-messages">
+                        <div class="admin-chat-placeholder">
+                            اختر أي عميل من القائمة الجانبية لعرض رسائله أو بدء محادثة معه.
+                        </div>
+                    </div>
+
+                    <div id="adminQuickReplies" class="admin-quick-replies" hidden>
+                        <button type="button" class="admin-quick-btn" data-text="أهلاً بك في Vickey Store، جاري متابعة استفسارك الآن.">جاري المتابعة</button>
+                        <button type="button" class="admin-quick-btn" data-text="تم تجهيز طلبك وهو في طريقه للتوصيل الآن.">الطلب في الطريق</button>
+                        <button type="button" class="admin-quick-btn" data-text="تم تحديث بيانات التوصيل الخاصة بك بنجاح.">تم تحديث العنوان</button>
+                    </div>
+
+                    <form id="adminChatReplyForm" class="admin-chat-reply-form" hidden>
+                        <input type="text" id="adminChatReplyInput" placeholder="اكتب ردك للعميل هنا..." autocomplete="off" required>
+                        <button type="submit">إرسال الرد</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

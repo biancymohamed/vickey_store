@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الحساب - Vickey Store</title>
+    <link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+
+<main class="account-page">
+    <section class="auth-section">
+        <div class="tabs">
+            <button type="button" id="tabLogin" class="tab active">تسجيل الدخول</button>
+            <button type="button" id="tabReg" class="tab">إنشاء حساب</button>
+        </div>
+
+        <form id="login" class="auth-form" novalidate>
+            <div class="field">
+                <label for="lEmail">البريد الإلكتروني</label>
+                <input type="email" id="lEmail" placeholder="example@email.com" required />
+            </div>
+
+            <div class="field">
+                <label for="lPass">كلمة المرور</label>
+                <input type="password" id="lPass" placeholder="••••••••" required />
+            </div>
+
+            <p id="loginMsg" class="form-msg"></p>
+            <button type="submit" class="submit-btn">دخول</button>
+
+            <p class="switch-text">
+                ليس لديك حساب؟
+                <button type="button" id="goReg" class="link-btn">إنشاء حساب</button>
+            </p>
+        </form>
+
+        <form id="register" class="auth-form hidden" novalidate>
+            <div class="field">
+                <label for="rName">الاسم</label>
+                <input type="text" id="rName" placeholder="الاسم الكامل" required />
+            </div>
+
+            <div class="field">
+                <label for="rEmail">البريد الإلكتروني</label>
+                <input type="email" id="rEmail" placeholder="example@email.com" required />
+            </div>
+
+            <div class="field">
+                <label for="rPhone">رقم الهاتف (اختياري)</label>
+                <input type="tel" id="rPhone" placeholder="01xxxxxxxxx" />
+            </div>
+
+            <div class="field">
+                <label for="rPass">كلمة المرور</label>
+                <input type="password" id="rPass" placeholder="••••••••" required />
+            </div>
+
+            <div class="field">
+                <label for="rPass2">تأكيد كلمة المرور</label>
+                <input type="password" id="rPass2" placeholder="••••••••" required />
+            </div>
+
+            <p id="regMsg" class="form-msg"></p>
+            <button type="submit" class="submit-btn">إنشاء الحساب</button>
+
+            <p class="switch-text">
+                لديك حساب بالفعل؟
+                <button type="button" id="goLogin" class="link-btn">تسجيل الدخول</button>
+            </p>
+        </form>
+    </section>
+</main>
+
+<script src="js/account.js"></script>
+</body>
+</html>

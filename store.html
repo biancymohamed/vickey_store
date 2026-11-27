@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/Dashboard.css">
+    <title>بيانات المتجر - Vickey Store</title>
+    <style>.nav a.active { color: #e0b84c; font-weight: bold; }</style>
+</head>
+<body>
+<div class="Dasboard">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Vickey Store</h2>
+            <p>لوحه التحكم</p>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="Dashboard.html">الرئيسية</a></li>
+                <li><a href="products.html">اداره المنتجات</a></li>
+                <li><a href="add-product.html">اضافه منتج جديد</a></li>
+                <li><a href="orders.html">الطلبات</a></li>
+                <li><a href="sales.html">المبيعات</a></li>
+                <li><a href="inventory.html">المخزون والكميات</a></li>
+                <li><a href="offers.html">العروض و الخصومات</a></li>
+                <li><a href="reviews.html">تقييمات العملاء</a></li>
+                <li><a href="store.html" class="active">بيانات المتجر</a></li>
+                <li><a href="index.html">عرض المتجر ↗</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="topbar">
+            <h1>بيانات المتجر</h1>
+            <p>مرحباً بك في اداره Vickey Store</p>
+        </div>
+
+        <section class="store-info">
+            <div class="section-header">
+                <div>
+                    <h2>بيانات المتجر</h2>
+                    <p>إدارة المعلومات الأساسية لمتجر Vickey Store (تنعكس مباشرة على واجهة المتجر)</p>
+                </div>
+            </div>
+
+            <form id="storeInfoForm" enctype="multipart/form-data">
+                <div>
+                    <label>اسم المتجر</label>
+                    <input type="text" value="Vickey Store" name="storeName" required>
+                </div>
+
+                <div>
+                    <label>رقم الهاتف</label>
+                    <input type="tel" placeholder="أدخل رقم الهاتف" name="phone" required>
+                </div>
+
+                <div>
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" placeholder="أدخل البريد الإلكتروني" name="email" required>
+                </div>
+
+                <div>
+                    <label>عنوان المتجر</label>
+                    <input type="text" placeholder="أدخل عنوان المتجر" name="address">
+                </div>
+
+                <div>
+                    <label>رقم الواتساب</label>
+                    <input type="text" placeholder="أدخل رقم الواتساب" name="whatsapp">
+                </div>
+
+                <div>
+                    <label>مواعيد العمل</label>
+                    <input type="text" placeholder="أدخل مواعيد العمل" name="workingHours">
+                </div>
+
+                <div>
+                    <label>وصف المتجر</label>
+                    <textarea placeholder="اكتب نبذة عن المتجر" name="description"></textarea>
+                </div>
+
+                <div>
+                    <label>شعار المتجر</label>
+                    <input type="file" accept="image/*" name="logo">
+                    <div id="currentLogoPreview"></div>
+                </div>
+
+                <button type="submit">حفظ التغييرات</button>
+            </form>
+            <div id="storeFormFeedback" style="display:none;"></div>
+        </section>
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

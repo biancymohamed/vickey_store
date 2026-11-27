@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/Dashboard.css">
+    <title>لوحة التحكم - Vickey Store</title>
+    <style>.nav a.active { color: #e0b84c; font-weight: bold; }</style>
+</head>
+<body>
+<div class="Dasboard">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Vickey Store</h2>
+            <p>لوحه التحكم</p>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="Dashboard.html" class="active">الرئيسية</a></li>
+                <li><a href="products.html">اداره المنتجات</a></li>
+                <li><a href="add-product.html">اضافه منتج جديد</a></li>
+                <li><a href="orders.html">الطلبات</a></li>
+                <li><a href="sales.html">المبيعات</a></li>
+                <li><a href="inventory.html">المخزون والكميات</a></li>
+                <li><a href="offers.html">العروض و الخصومات</a></li>
+                <li><a href="reviews.html">تقييمات العملاء</a></li>
+                <li><a href="store.html">بيانات المتجر</a></li>
+                <li><a href="index.html">عرض المتجر ↗</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="topbar">
+            <h1>لوحه التحكم</h1>
+            <p>مرحباً بك في اداره Vickey Store</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <h3>اجمالي المبيعات</h3>
+                <p id="statTotalSales">0 جنيه</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>عدد الطلبات</h3>
+                <p id="statTotalOrders">0 طلبات</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>عدد المنتجات</h3>
+                <p id="statTotalProducts">0 منتجات</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>المنتجات المتاحه</h3>
+                <p id="statAvailableProducts">0 منتجات</p>
+            </div>
+        </div>
+
+        <section class="sales-chart">
+            <div class="section-header">
+                <div>
+                    <h2>تحليل المبيعات</h2>
+                    <p>إجمالي المبيعات اليومية (آخر 7 أيام)</p>
+                </div>
+            </div>
+            <div class="chart-container" id="salesChartContainer">
+                <p style="text-align:center;padding:40px;color:#7d6e60;">جاري تحميل بيانات المبيعات...</p>
+            </div>
+        </section>
+
+        <section class="orders">
+            <h2>احدث الطلبات</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>اسم العميل</th>
+                        <th>المنتج</th>
+                        <th>الاجمالي</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody id="recentOrdersBody">
+                    <tr><td colspan="5">جاري تحميل أحدث الطلبات...</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="recent-activity">
+            <h2>أحدث نشاطات المتجر</h2>
+            <div class="activity-list" id="recentActivityList">
+                <p style="color:#7d6e60;">جاري تحميل النشاطات...</p>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

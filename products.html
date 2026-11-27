@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/Dashboard.css">
+    <title>اداره المنتجات - Vickey Store</title>
+    <style>.nav a.active { color: #e0b84c; font-weight: bold; }</style>
+</head>
+<body>
+<div class="Dasboard">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Vickey Store</h2>
+            <p>لوحه التحكم</p>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="Dashboard.html">الرئيسية</a></li>
+                <li><a href="products.html" class="active">اداره المنتجات</a></li>
+                <li><a href="add-product.html">اضافه منتج جديد</a></li>
+                <li><a href="orders.html">الطلبات</a></li>
+                <li><a href="sales.html">المبيعات</a></li>
+                <li><a href="inventory.html">المخزون والكميات</a></li>
+                <li><a href="offers.html">العروض و الخصومات</a></li>
+                <li><a href="reviews.html">تقييمات العملاء</a></li>
+                <li><a href="store.html">بيانات المتجر</a></li>
+                <li><a href="index.html">عرض المتجر ↗</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="topbar">
+            <h1>اداره المنتجات</h1>
+            <p>مرحباً بك في اداره Vickey Store</p>
+        </div>
+
+        <section class="manage-products">
+            <div class="section-header">
+                <div>
+                    <h2>إدارة المنتجات</h2>
+                    <p>عرض ومراجعة وتعديل جميع منتجات المتجر</p>
+                </div>
+                <button type="button" class="btn-add-product" id="openAddProductBtn">+ اضافه منتج</button>
+            </div>
+
+            <div id="productsFeedback" style="display:none;"></div>
+
+            <form class="add-product-form" id="manageProductForm" enctype="multipart/form-data" style="display: none;">
+                <input type="hidden" id="manageProductId" value="">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="manageProductName">اسم المنتج</label>
+                        <input type="text" id="manageProductName" name="name" placeholder="اسم المنتج" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manageProductCategory">التصنيف</label>
+                        <input type="text" id="manageProductCategory" name="category" list="productCategoriesList" placeholder="مثال: جبن" required>
+                        <datalist id="productCategoriesList">
+                            <option value="جبن"></option>
+                            <option value="ألبان"></option>
+                            <option value="منتجات أخرى"></option>
+                        </datalist>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manageProductPrice">السعر (جنيه)</label>
+                        <input type="number" step="0.01" min="1" id="manageProductPrice" name="price" placeholder="السعر" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manageProductQty">الكمية</label>
+                        <input type="number" min="0" id="manageProductQty" name="quantity" placeholder="الكمية" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manageProductStatus">الحالة</label>
+                        <select id="manageProductStatus" name="status">
+                            <option value="متوفر">متوفر</option>
+                            <option value="غير متوفر">غير متوفر</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="manageProductDescription">وصف المنتج (اختياري)</label>
+                        <input type="text" id="manageProductDescription" name="description" placeholder="نبذة مختصرة عن المنتج">
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label for="manageProductImage">صورة المنتج (اختياري)</label>
+                        <input type="file" id="manageProductImage" name="image" accept="image/*">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-save-product" id="saveManageProductBtn">حفظ المنتج</button>
+                    <button type="button" class="btn-cancel-product" id="cancelManageProductBtn">إلغاء</button>
+                </div>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم المنتج</th>
+                        <th>التصنيف</th>
+                        <th>السعر</th>
+                        <th>الكمية</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="productsTableBody">
+                    <tr><td colspan="6">جاري تحميل المنتجات...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

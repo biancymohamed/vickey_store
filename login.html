@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>حسابي - Vickey Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/account.css">
+</head>
+<body>
+
+<main class="account-page">
+    <section id="reviewsSection" class="reviews-section">
+        <div class="account-topbar">
+            <h2>لوحة تحكم العميل</h2>
+            <div class="account-topbar-actions">
+                <a href="index.html" class="topbar-btn">
+                    <i class="fa-solid fa-house"></i>
+                    الصفحة الرئيسية
+                </a>
+                <button type="button" id="profileCartBtn" class="topbar-btn topbar-cart-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    السلة
+                    <span id="profileCartCount" class="profile-cart-badge" hidden></span>
+                </button>
+                <button type="button" id="logoutBtn" class="logout-btn">تسجيل الخروج</button>
+            </div>
+        </div>
+
+        <div class="profile-preview">
+            <div class="profile-header">
+                <div id="profileAvatar" class="profile-avatar" aria-label="أيقونة العميل">ع</div>
+                <div class="profile-info">
+                    <h4 class="profile-name" id="profileName">جاري التحميل...</h4>
+                    <p class="profile-email" id="profileEmail"></p>
+                    <p class="profile-meta" id="profileMeta"></p>
+                </div>
+                <button type="button" id="openEditProfileBtn" class="edit-profile-btn">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    تعديل البيانات والعنوان
+                </button>
+            </div>
+
+            <div class="profile-section">
+                <h5>طلباتي</h5>
+                <div id="userOrdersList" class="profile-empty-box"></div>
+            </div>
+
+            <div class="profile-section">
+                <h5 id="reviewFormTitle">تقييم المتجر</h5>
+                <div class="stars-row" aria-label="التقييم بالنجوم">
+                    <span>☆</span><span>☆</span><span>☆</span><span>☆</span><span>☆</span>
+                </div>
+                <textarea id="reviewComment" class="profile-note" rows="2" placeholder="اكتب رأيك في المنتجات..."></textarea>
+                <p id="reviewMsg" class="review-msg"></p>
+                <div class="review-form-actions">
+                    <button type="button" id="submitReviewBtn" class="user-submit-btn">إرسال التقييم</button>
+                    <button type="button" id="cancelEditReviewBtn" class="cancel-edit-btn hidden">إلغاء التعديل</button>
+                </div>
+            </div>
+
+            <div class="profile-section profile-reviews-history">
+                <h5>سجل تقييماتي</h5>
+                <div id="userReviewsList" class="user-reviews-list"></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- درج السلة داخل صفحة العميل (متزامن مع المتجر) -->
+<aside id="profileCartDrawer" class="profile-cart-drawer" hidden>
+    <div class="profile-cart-header">
+        <h3>سلة المشتريات</h3>
+        <button type="button" id="closeProfileCart" class="profile-cart-close" aria-label="إغلاق">×</button>
+    </div>
+
+    <div id="profileCartItems" class="profile-cart-items"></div>
+
+    <div class="profile-cart-footer">
+        <div class="profile-cart-total">
+            <span>الإجمالي:</span>
+            <strong><span id="profileCartTotal">0</span> جنيه</strong>
+        </div>
+
+        <form id="profileCheckoutForm" class="profile-checkout-form" hidden>
+            <input type="text" id="pCustName" placeholder="الاسم بالكامل" required>
+            <input type="tel" id="pCustPhone" placeholder="رقم الهاتف" required>
+            <input type="text" id="pCustAddress" placeholder="العنوان بالتفصيل (يُحفظ تلقائياً)" required>
+            <textarea id="pCustNotes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+            <p id="profileCheckoutMsg" class="form-msg"></p>
+            <button type="submit" class="submit-btn">تأكيد الطلب الآن</button>
+        </form>
+
+        <a href="index.html#best" class="continue-shop-link">تصفح المزيد من المنتجات</a>
+    </div>
+</aside>
+
+<!-- نافذة تعديل البيانات الشخصية وعنوان الطلب -->
+<div id="editProfileModal" class="profile-modal" hidden>
+    <div class="profile-modal-box">
+        <button type="button" id="closeEditProfileModal" class="profile-cart-close profile-modal-close" aria-label="إغلاق">×</button>
+        <h3>تعديل بياناتي وعنوان التوصيل</h3>
+        <p class="profile-modal-sub">تُستخدم هذه البيانات تلقائياً عند إتمام أي طلب جديد.</p>
+
+        <form id="editProfileForm" novalidate>
+            <div class="field">
+                <label for="epName">الاسم بالكامل</label>
+                <input type="text" id="epName" placeholder="الاسم الكامل" required>
+            </div>
+
+            <div class="field">
+                <label for="epPhone">رقم الهاتف</label>
+                <input type="tel" id="epPhone" placeholder="01xxxxxxxxx">
+            </div>
+
+            <div class="field">
+                <label for="epAddress">عنوان التوصيل بالتفصيل</label>
+                <textarea id="epAddress" class="profile-note" rows="3" placeholder="المدينة، المنطقة، الشارع، رقم العمارة والشقة..."></textarea>
+            </div>
+
+            <p id="editProfileMsg" class="form-msg"></p>
+
+            <div class="review-form-actions">
+                <button type="submit" class="submit-btn">حفظ البيانات</button>
+                <button type="button" id="cancelEditProfileBtn" class="cancel-edit-btn">إلغاء</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- زر وصندوق الدردشة المباشرة داخل صفحة العميل -->
+<button type="button" id="chatToggleBtn" class="chat-toggle-btn" aria-label="فتح المحادثة">
+    <i class="fa-solid fa-comments"></i>
+    <span id="chatUnreadBadge" class="chat-unread-badge" hidden></span>
+</button>
+
+<div id="chatWidget" class="chat-widget" dir="rtl">
+    <div class="chat-header">
+        <div>
+            <div class="chat-title">خدمة عملاء Vickey Store</div>
+            <div class="chat-subtitle">أهلاً بك، اختر استفسارك أو اكتب رسالتك مباشرة</div>
+        </div>
+        <button type="button" id="chatCloseBtn" class="chat-close-btn" aria-label="إغلاق المحادثة">×</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages">
+        <div class="chat-msg bot-msg">
+            أهلاً بك! اختر من الخيارات بالأسفل أو اكتب رسالتك وسيرد عليك مدير المتجر مباشرة.
+        </div>
+    </div>
+
+    <div id="chatQuickOptions" class="chat-quick-options">
+        <button type="button" class="chat-quick-btn" data-text="أريد الاستفسار عن حالة طلبي">حالة طلبي</button>
+        <button type="button" class="chat-quick-btn" data-text="لدي استفسار عن منتج أو عرض">استفسار عن منتج</button>
+        <button type="button" class="chat-quick-btn" data-text="أريد تعديل عنوان أو موعد التوصيل">تعديل التوصيل</button>
+        <button type="button" class="chat-quick-btn" data-text="لدي شكوى أو اقتراح">شكوى / اقتراح</button>
+    </div>
+
+    <form id="chatForm" class="chat-footer">
+        <input type="text" id="chatInput" class="chat-input" placeholder="اكتب رسالتك هنا..." autocomplete="off" required>
+        <button type="submit" class="chat-send-btn">إرسال</button>
+    </form>
+</div>
+<script src="js/account.js"></script>
+</body>
+</html>

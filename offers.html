@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/Dashboard.css">
+    <title>العروض و الخصومات - Vickey Store</title>
+    <style>.nav a.active { color: #e0b84c; font-weight: bold; }</style>
+</head>
+<body>
+<div class="Dasboard">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Vickey Store</h2>
+            <p>لوحه التحكم</p>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="Dashboard.html">الرئيسية</a></li>
+                <li><a href="products.html">اداره المنتجات</a></li>
+                <li><a href="add-product.html">اضافه منتج جديد</a></li>
+                <li><a href="orders.html">الطلبات</a></li>
+                <li><a href="sales.html">المبيعات</a></li>
+                <li><a href="inventory.html">المخزون والكميات</a></li>
+                <li><a href="offers.html" class="active">العروض و الخصومات</a></li>
+                <li><a href="reviews.html">تقييمات العملاء</a></li>
+                <li><a href="store.html">بيانات المتجر</a></li>
+                <li><a href="index.html">عرض المتجر ↗</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="topbar">
+            <h1>العروض و الخصومات</h1>
+            <p>مرحباً بك في اداره Vickey Store</p>
+        </div>
+
+        <section class="offers-section">
+            <div class="section-header">
+                <div>
+                    <h2>العروض والخصومات</h2>
+                    <p>إدارة عروض وخصومات المتجر (تظهر العروض النشطة تلقائياً في واجهة المتجر)</p>
+                </div>
+                <button type="button">+ إضافة عرض جديد</button>
+            </div>
+
+            <div id="offerFormFeedback" style="display:none;"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم العرض</th>
+                        <th>المنتج</th>
+                        <th>نسبة الخصم</th>
+                        <th>تاريخ البداية</th>
+                        <th>تاريخ النهاية</th>
+                        <th>الحالة / إجراء</th>
+                    </tr>
+                </thead>
+                <tbody id="offersTableBody"></tbody>
+            </table>
+
+            <div class="offer-form" id="offerForm" hidden>
+                <h3>إضافة عرض جديد</h3>
+                <form id="addOfferForm" enctype="multipart/form-data">
+                    <div>
+                        <label>اسم العرض</label>
+                        <input type="text" id="offerName" placeholder="مثال: عرض نهاية الأسبوع" required>
+                    </div>
+
+                    <div>
+                        <label>المنتج</label>
+                        <select id="offerProduct" required>
+                            <option value="">اختر المنتج</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>نسبة الخصم (%)</label>
+                        <input type="number" id="offerDiscount" placeholder="مثال: 10" min="1" max="100" required>
+                    </div>
+
+                    <div>
+                        <label>السعر قبل الخصم (EGP)</label>
+                        <input type="number" step="0.01" id="offerOldPrice" placeholder="أدخل السعر الأصلي" min="1" required>
+                    </div>
+
+                    <div>
+                        <label>السعر بعد الخصم (EGP)</label>
+                        <input type="number" step="0.01" id="offerNewPrice" placeholder="ادخل السعر الجديد" min="1" required>
+                    </div>
+
+                    <div>
+                        <label>صورة العرض</label>
+                        <input type="file" id="offerImage" accept="image/*">
+                    </div>
+
+                    <div>
+                        <label>تاريخ البداية</label>
+                        <input type="date" id="offerStart" required>
+                    </div>
+
+                    <div>
+                        <label>تاريخ النهاية</label>
+                        <input type="date" id="offerEnd" required>
+                    </div>
+
+                    <button type="submit">حفظ العرض</button>
+                </form>
+            </div>
+        </section>
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>

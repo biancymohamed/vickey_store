@@ -1,0 +1,1 @@
+http://localhost/vickey_store/setup.php

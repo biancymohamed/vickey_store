@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/Dashboard.css">
+    <title>الطلبات - Vickey Store</title>
+    <style>.nav a.active { color: #e0b84c; font-weight: bold; }</style>
+</head>
+<body>
+<div class="Dasboard">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>Vickey Store</h2>
+            <p>لوحه التحكم</p>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="Dashboard.html">الرئيسية</a></li>
+                <li><a href="products.html">اداره المنتجات</a></li>
+                <li><a href="add-product.html">اضافه منتج جديد</a></li>
+                <li><a href="orders.html" class="active">الطلبات</a></li>
+                <li><a href="sales.html">المبيعات</a></li>
+                <li><a href="inventory.html">المخزون والكميات</a></li>
+                <li><a href="offers.html">العروض و الخصومات</a></li>
+                <li><a href="reviews.html">تقييمات العملاء</a></li>
+                <li><a href="store.html">بيانات المتجر</a></li>
+                <li><a href="index.html">عرض المتجر ↗</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="topbar">
+            <h1>الطلبات</h1>
+            <p>مرحباً بك في اداره Vickey Store</p>
+        </div>
+
+        <section class="all-orders">
+            <div class="section-header">
+                <div>
+                    <h2>إدارة الطلبات</h2>
+                    <p>متابعة جميع طلبات العملاء وتحديث حالتها مباشرة</p>
+                </div>
+            </div>
+
+            <div id="ordersFeedback" style="display:none;"></div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم الطلب</th>
+                        <th>اسم العميل</th>
+                        <th>رقم الهاتف</th>
+                        <th>تاريخ الطلب</th>
+                        <th>الإجمالي</th>
+                        <th>حالة الطلب</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersTableBody">
+                    <tr><td colspan="7">جاري تحميل الطلبات...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<!-- نافذة تفاصيل الطلب -->
+<div id="orderModal" class="order-modal" style="display: none;">
+    <div class="order-modal-box">
+        <button type="button" id="closeOrderModal" class="close-modal-btn">&times;</button>
+        <div class="order-modal-header">
+            <h3 id="modalOrderId">تفاصيل الطلب</h3>
+            <span id="modalOrderBadge" class="order-modal-badge"></span>
+        </div>
+        <div class="order-details-list">
+            <div class="order-detail-row">
+                <span>العميل</span>
+                <strong id="modalCustomerName"></strong>
+            </div>
+            <div class="order-detail-row">
+                <span>رقم الهاتف</span>
+                <strong id="modalCustomerPhone"></strong>
+            </div>
+            <div class="order-detail-row">
+                <span>العنوان</span>
+                <strong id="modalCustomerAddress"></strong>
+            </div>
+            <div class="order-detail-row">
+                <span>التاريخ</span>
+                <strong id="modalOrderDate"></strong>
+            </div>
+            <div class="order-detail-row">
+                <span>المنتجات</span>
+                <strong id="modalOrderItems"></strong>
+            </div>
+            <div class="order-detail-row" id="modalNotesRow" style="display:none;">
+                <span>ملاحظات</span>
+                <strong id="modalOrderNotes"></strong>
+            </div>
+            <div class="order-detail-row">
+                <span>الإجمالي</span>
+                <strong id="modalOrderTotal" class="order-total-highlight"></strong>
+            </div>
+            <div class="order-detail-row">
+                <span>تغيير الحالة</span>
+                <select id="modalOrderStatusSelect" style="padding:6px 10px;border-radius:8px;border:1px solid #e3dac6;font:inherit;"></select>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
